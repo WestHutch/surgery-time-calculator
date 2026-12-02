@@ -6,11 +6,12 @@ let arrivalTime = document.getElementById("arrival-time");
 let surgeonTimeDiv = document.getElementById("surgeon-time-div");
 let surgeonTime = document.getElementById("surgeon-time");
 let breastfeedCheck = document.getElementById("breastfeed-check");
+let downtownCheck = document.getElementById("downtown-check");
 let isBreastfeeding = false;
 let appointmentDateObj;
 
 
-function getTimeInput(TimeEl) {
+function getTimeInput(TimeEl, roundUp = false) {
     let timeValue = TimeEl.value.trim();
     let inputHours, inputMinutes;
 
@@ -26,7 +27,13 @@ function getTimeInput(TimeEl) {
         return;
     }
 
-    inputMinutes = roundDownTo15(inputMinutes);
+    if (roundUp) {
+        inputMinutes = roundUpTo15(inputMinutes);
+    }
+    else {
+        inputMinutes = roundDownTo15(inputMinutes);
+    }
+    
     let dateObj = new Date(appointmentDateObj.getTime());
     dateObj.setHours(inputHours);
     dateObj.setMinutes(inputMinutes);
@@ -43,6 +50,10 @@ function roundDownTo15(number) {
   return Math.floor(number / 15) * 15;
 }
 
+function roundUpTo15(number) {
+  return Math.ceil(number / 15) * 15;
+}
+
 submitBtn.addEventListener("click", (event) => {
     event.preventDefault(); // stop form from refreshing the page
 
@@ -50,7 +61,9 @@ submitBtn.addEventListener("click", (event) => {
     let [year, month, day] = dateValue.split("-").map(Number);
     appointmentDateObj = new Date(year, month - 1, day);
 
-    appointmentDateObj = getTimeInput(appointmentTime);
+    isDowntown = downtownCheck.checked;
+
+    appointmentDateObj = getTimeInput(appointmentTime, isDowntown);
     
     //1 hr = 3600000 mili
     //1 min = 60000 mili
