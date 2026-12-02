@@ -51,7 +51,7 @@ https://surgery-time-calculator.netlify.app/
 
 ## Logic
 
-  * Surgery time is rounded down to a 15 minute interval (rounded down for Kansas, up for Downtown)
+  * Surgery time is rounded to a 15 minute interval (rounded down for Kansas, up for Downtown)
   * Arrival time is based on their surgery start time and the arrival offset
   * Clear liquid cutoff time is 2 hours prior to arrival time
   * Solid cutoff time is 6.5 hours prior to surgeon block time
