@@ -34,6 +34,7 @@ https://surgery-time-calculator.netlify.app/
   * Surgery date & time (as HHMM or HH:MM (24 hour time))
   * Arrival offset (1 hour 30 minutes by default)
   * Optional breastfeeding checkbox
+  * Optional downtown checkbox
   * Surgeon block time
 
 ### Outputs
@@ -50,7 +51,7 @@ https://surgery-time-calculator.netlify.app/
 
 ## Logic
 
-  * Surgery time is rounded down to nearest 15 minute interval
+  * Surgery time is rounded down to a 15 minute interval (rounded down for Kansas, up for Downtown)
   * Arrival time is based on their surgery start time and the arrival offset
   * Clear liquid cutoff time is 2 hours prior to arrival time
   * Solid cutoff time is 6.5 hours prior to surgeon block time
